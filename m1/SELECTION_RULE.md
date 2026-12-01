@@ -1,25 +1,21 @@
-# M1 claim selection rule (decision E) — version 2
+# M1 claim selection rule (decision E) — version 3
 
-**Status:** version 2, adopted on 2026-11-30 under delegation from the project owner. It takes effect when it is published at the public record (§0), which must happen before any minutes of the debate are read.
+**Status:** version 3, adopted on 2026-12-01 by the project owner (GitHub account `dkpapadopoulos`). It takes effect when it is published at the public record (§0) with a rule notice, which must happen before any minutes of the debate are read. Until then, version 2 stays in effect.
 - Before then, it can be changed only as a new version that records its reasons, published there.
 - Once any minutes of the debate have been read, it cannot be changed for M1.
 
-**Replaces version 1.** v1 was committed to the project's private repository (file SHA-256 `ef947c81c52583dc5180830829443530875ac37185890fe903802d0ece345bb5`). Its hash was posted on a private issue at 2026-11-30T08:04:20Z and submitted to OpenTimestamps the same day. v1 was never public, so by its own terms it never took effect. No minutes of the debate had been fetched or read when v2 was written. v2 changes the following, with reasons:
-1. **Public record (§0):** v1 relied on a private issue, which no third party can see.
-2. **Annotation passes (§5):** v1 called them human–model cross-checking. In fact both passes are made by AI models, because the "lead engineer" is an AI assistant. The only human check is the review.
-3. **Draw time `T` (§5–6):** now defined by one public freeze notice from the record's owner.
-4. **Drand round (§6):** an unobtainable or unverifiable round now blocks M1, instead of using "the next obtainable round", which would have allowed round-shopping.
-5. **Conventions frozen in advance (§2–4, appendix):**
-   - annotation conventions;
-   - speech boundaries;
-   - fixed retrieval times for the minutes;
-   - the exact dataset queries.
+**Replaces version 2.** v2 (file SHA-256 `39f8475e647b967c1af1b90c39da08f36c8726b70663e1b1dd3264bf84cdd618`) was published at the record, with its rule notice posted at 2026-11-30T09:16:22Z. v2 replaced v1 and gives its own reasons. v3 changes the following, with reasons:
+1. **Word files (§1, §4):** on 2026-12-01 we found that the parliament portal now publishes plenary minutes only as Word files (`.docx`). Its list of plenary sittings, sampled in a browser across sittings from 2020 to 30 November 2026, showed a PDF and a Word file for every sitting checked up to 24 July 2025, and only a Word file for every sitting checked from 25 July 2025 on. v2 does not expressly exclude a Word file, but it supplies no way to read one: its §4 defines the text as "the frozen PDF" and every location as a PDF page, and a Word file has no fixed pages. v3 says how a Word file's text and locations are read.
+2. **Retrieval (§1):** the formats the portal offers are recorded with each retrieval; a failed PDF download does not allow the Word file to be used instead; and a complete provisional file is used, not replaced by a later final one.
+3. **Record (§0):** it also holds the source of the code that reads Word files.
 
-   v1 left these to be settled later, or to the retrieval date.
-6. **Unresolved issues (§5):** an unresolved issue now blocks M1 as a whole, not just one group, so no group can be removed by leaving it unresolved.
-7. **Reviewer (§5):** now named, and the lack of independence disclosed.
+Unchanged from v2: §2, §3, §5, §6, §7 and the appendix, and everything in §0, §1 and §4 not named above.
 
-**Design:** drafted by the project's AI engineering assistant (Claude, Anthropic) and challenged in five rounds by a second model (Codex, OpenAI) as a sparring partner. Most of v2's changes came from those challenges. The project owner delegated the decision.
+**An amendment to an effective rule.** v2 forbids any change once minutes of the debate have been read, and none have: the debate has not started. But v2 does not clearly allow a published version to be replaced before then either. The owner adopts v3 as a disclosed amendment, and M1 results will be described as following v3, an amended preregistration. v2, its notice and the difference between v2 and v3 stay at the record.
+
+**What was seen before this amendment.** To prepare the tooling, the Word minutes of two sittings of an earlier debate were downloaded on 2026-12-01: 12 and 13 December 2025, on the 2026 State Budget. They are not minutes of this debate, but they contain earlier budget speeches by many of the same groups. The assistant inspected their file structure, formatting, speaker headings and stenographers' notes, and read short passages to do so. As a rehearsal of the tooling, both models' annotation passes were also run on the sitting of 12 December 2025. Those passes label the eligibility of sentences in that sitting's rapporteur speeches; the assistant read the passes' choice of speeches. Further rehearsal runs on that sitting will be disclosed at the record. Nothing from those sittings is used for M1.
+
+**Design:** v2 was drafted by the project's AI engineering assistant (Claude, Anthropic) and challenged in five rounds by a second model (Codex, OpenAI) as a sparring partner. v3 was drafted by the same assistant and challenged by Codex in one round; the code that reads Word files was reviewed by a separate instance of the assistant. The project owner decided v3.
 
 **Purpose:** pick, without party preference, the one numeric statement from which the M1 draft dossier is built. One dossier says nothing about any party, speaker or debate as a whole. It is an unpublished feasibility slice: this rule is public, the dossier is not.
 
@@ -30,6 +26,7 @@
   - the retrieval log;
   - the freeze file;
   - the draw record;
+  - the source of the code that reads Word files (§4);
   - a public issue, "M1 public record", that carries the notices below.
 
   History is never rewritten: no force-push, and no deleted or edited notices. A correction is a new, dated notice.
@@ -50,12 +47,15 @@
   3. **Missing:** a sitting still missing then blocks M1 on source availability. No other record is substituted.
 - **What is retrieved:**
   - Each retrieval is the version published at that moment.
-  - Where the portal offers several formats, the PDF is used.
-  - "Complete" means the minutes cover the whole sitting through to its adjournment.
+  - Where the portal offers several formats, the PDF is used. Where it offers the minutes only as a Word file (`.docx`), that file is used.
+  - The formats the portal offers for the sitting are recorded with each retrieval.
+  - A failed download of the PDF is a failed attempt. It does not allow the Word file to be used instead.
+  - "Complete" means the minutes cover the whole sitting through to its adjournment. It means coverage, not editorial finality: a complete provisional file is used, and a later final version does not replace it.
 - **What is frozen:**
   - The retrieved bytes are frozen, with their SHA-256, URL and retrieval time, and any provisional status is recorded.
   - Every attempt, including failed ones, goes in the retrieval log.
   - Later corrections are tracked but not substituted.
+  - Personal metadata in a file, such as the names of its authors or editors, is left out of everything published. The frozen bytes are not changed.
 - **Access:** the parliament portal refuses automated requests (HTTP 403 on 2026-11-30). The minutes are fetched by a person in a browser, or through the portal's open-data section if it serves them. The portal is never scraped around its block.
 - **Rights:** read on 2026-11-30 at `https://www.hellenicparliament.gr/termsOfUse`.
   - The portal's content is freely available to read.
@@ -99,8 +99,18 @@ A statement is eligible only if all of these hold:
 These are fixed here, before any speech is read.
 
 **Text and locations**
-- The text is the frozen PDF as published.
-- A converted text is used only for searching. Every location is checked against the PDF's page.
+- The text is the frozen file as published.
+- **PDF:** a converted text is used only for searching. A location is a PDF page, and every location is checked against that page.
+- **Word file:** the text is read from the frozen bytes by code whose source and SHA-256 are published at the record before the debate's first sitting. That code:
+  - numbers the paragraphs that are direct children of the document body (`w:body` in `word/document.xml`) from 1, in XML order, including empty and front-matter paragraphs;
+  - joins the text of each paragraph's runs in order, including text inside hyperlinks and smart tags, with nothing inserted between runs;
+  - writes a tab as U+0009, a line break as U+000A, a non-breaking hyphen as U+2011 and an optional hyphen as U+00AD, and ends every paragraph with U+000A;
+  - changes no other character, and applies no Unicode normalisation;
+  - ignores Word's cached page-break markers, which are not pages.
+
+  A location is a paragraph number. Character offsets count Unicode code points from 0 in that text, as half-open ranges.
+- Every location is checked by the reviewer against the numbered paragraph and its neighbours, in the text the code extracts from the frozen bytes. Opening the file in a word processor is a secondary check that does not redefine the text or its locations.
+- Anything else that carries text is flagged by that code as an issue under §5, never silently dropped or flattened. This covers tables, text boxes, content controls, fields, alternate content, tracked changes, comments, footnotes, endnotes, headers, footers and any other element that carries text. The code's documentation, published with it, lists exactly what it reads as text, what it reads and flags, and what it flags without reading.
 - Only material the minutes explicitly attribute to the stenographers or the chair (applause, interruptions, the chair's remarks), and other speakers' turns, are removed. Nothing else is.
 
 **Sentence segmentation**
@@ -118,11 +128,11 @@ These are fixed here, before any speech is read.
 - "Εκατομμύρια", "δισεκατομμύρια" and their abbreviations are scale words attached to the number.
 
 **What each annotation pass records**
-- Per group: the counted speech, by sitting, page and speaker turn.
+- Per group: the counted speech, by sitting, location (page or paragraph) and speaker turn.
 - Each sentence considered.
 - Each proposition found eligible or ineligible, with the clause of §3 that decides it.
 - The candidate, or the reason there is none.
-- Page, speaker turn, sentence and character offsets in the converted text.
+- Location, speaker turn, sentence and character offsets in the converted text.
 
 ## 5. Annotation, review and freeze
 1. **Passes:** each of two AI models makes one pass on the frozen text, without access to the other's labels.
