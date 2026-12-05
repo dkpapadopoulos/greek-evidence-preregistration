@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["groups"],
+  "properties": {
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group", "found", "turns", "evidence_turn", "evidence", "reason"],
+        "properties": {
+          "group": {"type": "string"},
+          "found": {"type": "boolean"},
+          "turns": {"type": "array", "items": {"type": "integer"}},
+          "evidence_turn": {"type": ["integer", "null"]},
+          "evidence": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}

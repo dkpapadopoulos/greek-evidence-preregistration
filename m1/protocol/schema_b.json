@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sentences"
+  ],
+  "properties": {
+    "sentences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "propositions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "propositions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "number_text",
+                "occurrence",
+                "eligible",
+                "clause",
+                "query_id",
+                "period",
+                "period_from",
+                "note"
+              ],
+              "properties": {
+                "number_text": {
+                  "type": "string"
+                },
+                "occurrence": {
+                  "type": "integer"
+                },
+                "eligible": {
+                  "type": "boolean"
+                },
+                "clause": {
+                  "type": "string"
+                },
+                "query_id": {
+                  "type": "string",
+                  "enum": [
+                    "une_rt_m",
+                    "une_rt_a",
+                    "prc_hicp_minr.I25",
+                    "prc_hicp_minr.RCH_A",
+                    "prc_hicp_ainr",
+                    "gov_10dd_edpt1.GD",
+                    "gov_10dd_edpt1.B9",
+                    "gov_10q_ggdebt",
+                    "gov_10a_taxag",
+                    "nama_10_pc",
+                    "nama_10_gdp",
+                    "tec00114",
+                    "earn_mw_cur",
+                    "earn_nt_net",
+                    "nama_10_fte",
+                    "lfsi_emp_a",
+                    "ilc_li02",
+                    "ilc_peps01n",
+                    "statutory_minimum_wage",
+                    "none"
+                  ]
+                },
+                "period": {
+                  "type": "string"
+                },
+                "period_from": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
